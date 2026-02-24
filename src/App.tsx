@@ -26,6 +26,6 @@ export default function App() {
         </AnimatePresence>
       </main>
       <Footer />
-    </div>
+      </div>
   )
 }

@@ -8,7 +8,6 @@ import {
   FileCode2,
   Layers,
   Palette,
-  Terminal,
   Server,
   Container,
   GitBranch,
