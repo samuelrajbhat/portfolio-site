@@ -1,5 +1,5 @@
 import { motion } from "framer-motion"
-import { Link } from "react-router-dom"
+import { Link, Navigate } from "react-router-dom"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
 import { blogPosts, type BlogPost } from "@/data/blogs"
 import { Badge } from "@/components/ui/badge"
@@ -79,14 +79,13 @@ function BlogCard({ post, index }: { post: BlogPost; index: number }) {
 }
 
 export default function BlogList() {
+  if (!blogPosts.length) return <Navigate to="/" replace />
+
   return (
     <PageTransition>
       <section className="min-h-screen pt-32 pb-24">
         <div className="mx-auto max-w-6xl px-6">
-          <SectionHeading
-            title="Blog"
-            subtitle="Thoughts, tutorials, and insights on software engineering, AI, and technology"
-          />
+          <SectionHeading title="Blog" />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {blogPosts.map((post, index) => (

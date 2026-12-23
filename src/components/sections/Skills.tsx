@@ -84,19 +84,20 @@ function SkillCard({ skill, index }: { skill: Skill; index: number }) {
 }
 
 export default function Skills() {
+  if (!skills.length) return null
+
   return (
     <section id="skills" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading
-          title="Skills & Expertise"
-          subtitle="Technologies and tools I work with to build modern applications"
-        />
+        <SectionHeading title="Skills" />
 
         <div className="space-y-12">
           {skillCategories.map((category) => {
             const categorySkills = skills.filter(
               (s) => s.category === category.key
             )
+            if (!categorySkills.length) return null
+
             const CategoryIcon = categoryIcons[category.key] || Code2
 
             return (

@@ -12,10 +12,10 @@ export default function App() {
   const location = useLocation()
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative flex min-h-svh flex-col">
       <ScrollToTop />
       <Navbar />
-      <main>
+      <main className="flex flex-1 flex-col">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Home />} />
@@ -26,6 +26,6 @@ export default function App() {
         </AnimatePresence>
       </main>
       <Footer />
-      </div>
+    </div>
   )
 }

@@ -88,6 +88,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export default function Projects() {
+  if (!projects.length) return null
+
   return (
     <section id="projects" className="relative py-24 sm:py-32">
       {/* Background accent */}
@@ -96,10 +98,7 @@ export default function Projects() {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <SectionHeading
-          title="Featured Projects"
-          subtitle="A selection of projects I've built, from AI-powered platforms to modern web applications"
-        />
+        <SectionHeading title="Projects" />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (

@@ -31,6 +31,7 @@ const pageVariants: Variants = {
 export default function PageTransition({ children }: PageTransitionProps) {
   return (
     <motion.div
+      className="flex flex-1 flex-col"
       variants={pageVariants}
       initial="initial"
       animate="animate"
